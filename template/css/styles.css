@@ -1,0 +1,269 @@
+/* 导航栏下划线动画 -------------------------------------------------*/
+.expandable-button {
+    position: relative;
+    color: #333;
+    transition: color 0.3s ease;
+}
+
+.expandable-button::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    width: 0;
+    height: 2px;
+    background-color: #e63946;
+    transition: all 0.3s ease;
+    transform: translateX(-60%);
+}
+
+.expandable-button:hover {
+    color: #e63946;
+}
+
+.expandable-button:hover::after {
+    width: 100%;
+}
+
+/* Featured Article and Sidebar */
+.featured-article {
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 5px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.sidebar {
+    background-color: #fff;
+    padding: 15px;
+    border-radius: 5px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.recent-articles {
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 5px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    margin-top: 20px;
+}
+/* 让 navbar 的内容居中 */
+/* 居中导航栏内容 */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000; /* 确保导航栏在所有其他内容之上 */
+    padding: 10px;
+    border-bottom: 2px solid #000;
+}
+
+
+/* 确保三道杠按钮在桌面端和移动端显示 */
+.navbar-toggler {
+    position: absolute;
+    left: 10px;
+    z-index: 1000;
+}
+
+.navbar-brand {
+    text-align: center;
+    font-weight: bold;
+}
+
+
+
+/* 侧边栏样式 ---------------------------------------------------*/
+/* 侧边栏样式 */
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: -250px; /* 初始位置在屏幕外 */
+    height: 100%;
+    width: 250px;
+    background-color: #333;
+    color: #fff;
+    padding: 20px;
+    overflow-y: auto;
+    transition: left 0.3s ease;
+    z-index: 1000;
+}
+
+.sidebar h3 {
+    color: #f1c40f;
+    font-size: 1.2em;
+    margin-top: 20px;
+    margin-bottom: 10px;
+}
+
+.sidebar-links {
+    list-style: none;
+    padding: 0;
+}
+
+.sidebar-links li {
+    margin-bottom: 10px;
+}
+
+.sidebar-links a {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 1em;
+    display: block;
+    padding: 5px 0;
+}
+
+.sidebar-links a:hover {
+    text-decoration: underline;
+}
+
+/* 关闭按钮 */
+.close-btn {
+    font-size: 1.5em;
+    color: #ffffff;
+    background: none;
+    border: none;
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    cursor: pointer;
+}
+/* 推荐阅读部分样式 */
+/* 控制每个推荐阅读卡片的内边距和边距 */
+.recommended-section {
+    background-color: #ffffff;
+    border: 1px solid #ddd;
+    padding: 10px 15px; /* 控制上下内边距 */
+    border-radius: 5px;
+    margin-bottom: 20px; /* 控制每个内容块之间的间距 */
+}
+
+/* 统一推荐项的间距，移除多余的 margin */
+.recommended-item {
+    padding-bottom: 10px;
+    margin-bottom: 0; /* 移除默认的 margin */
+    border-bottom: 1px solid #ddd;
+}
+
+.recommended-item:last-child {
+    border-bottom: none; /* 最后一个推荐内容块去掉底部边框 */
+}
+
+/* 调整每个内容块的最小高度，使它们更为一致 */
+.featured-article, .recommended-section {
+    min-height: 250px; /* 可根据需要调整 */
+}
+
+/* 控制推荐项标题和类别的间距 */
+.category {
+    display: block;
+    font-size: 0.9em;
+    color: #007bff;
+    text-transform: uppercase;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.recommended-title {
+    font-size: 1em;
+    font-weight: bold;
+    color: #333;
+    text-decoration: none;
+}
+
+.recommended-title:hover {
+    color: #0056b3;
+    text-decoration: underline;
+}
+
+.recommended-item img {
+    width: 100%;
+    height: auto;
+    border-radius: 3px;
+    margin-bottom: 10px;
+}
+
+/* 移除整个内容容器的额外内边距和间距 */
+#content-container .row.mb-5 {
+    margin-bottom: 0; /* 移除多余的下边距 */
+    padding-bottom: 0; /* 如果存在多余的 padding，可以设置为 0 */
+}
+
+/* 侧边栏显示时的位置 */
+.sidebar.active {
+    left: 0;
+}
+/* 侧边栏动画 ---------------------------------------------------------*/
+
+/* 基本样式 */
+body {
+    padding-top: 70px;
+    font-family: Arial, sans-serif;
+    background-color: #f8f9fa;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.featured-article img {
+    border-radius: 5px;
+}
+
+.featured-article h2 {
+    font-size: 1.5em;
+    margin-top: 15px;
+}
+
+.article-list .article-item h3 {
+    font-size: 1.2em;
+    margin-bottom: 5px;
+}
+
+.article-list .article-item {
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 10px;
+}
+
+.opinion-section, .recommended-section {
+    background-color: #fff;
+    padding: 15px;
+    border-radius: 5px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.opinion-section h3, .recommended-section h3 {
+    font-size: 1.2em;
+    margin-bottom: 15px;
+}
+
+.opinion-item h4, .recommended-item h4 {
+    font-size: 1em;
+    margin-bottom: 5px;
+}
+/* 为特色文章块添加内边距和阴影 */
+.featured-article {
+    background-color: #ffffff;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* 为观点和推荐阅读添加边框和间距 */
+.opinion-section, .recommended-section {
+    background-color: #f9f9f9;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* 为文章列表项添加间隔 */
+.article-item {
+    padding-top: 10px;
+    padding-bottom: 10px;
+}
+
+/* 控制内容容器的最大宽度 */
+#content-container {
+    max-width: 1200px;
+    margin: auto;
+}

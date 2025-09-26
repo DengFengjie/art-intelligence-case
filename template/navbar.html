@@ -1,0 +1,71 @@
+<template>
+    <!-- 头部 -->
+    <header class="m_header clearfix"> 
+      <a href="index.html" class="m_logo">
+        <img src="skin/images/logo.png" alt="土家族传统村落数字化展示与传播平台"/>
+      </a>
+      <a href="#menu" class="menua">
+        <img src="skin/images/b_nav_icon.png" alt="菜单图标"/>
+      </a>
+    </header>
+    
+    <!-- 隐藏的导航菜单 -->
+    <nav id="menu" style="display: none;">
+      <ul>
+        <li><a href="index.html" target="_self">首页</a></li>
+        
+        <!-- <li><a href="xinwenzixun/1.html">新闻资讯</a></li> -->
+        
+        <li><a href="cunluo/2.html">案例库</a>
+          <ul>
+            <li><a href="javascript:void(0);" onclick="navigate('/CultureLegacy')">文化遗产</a></li>
+            <li><a href="shuangfengcun/8.html">非物质文化遗产</a></li>
+            <li><a href="laochecun/9.html">儿童科普</a></li>
+            <li><a href="ziqiuzhen/10.html">健康科普</a></li>
+          </ul>
+        </li>
+        
+        <li><a href="wenhua/3.html">关于我们</a></li>
+        <li><a href="vr/4.html">联系我们</a></li>
+      </ul>
+    </nav>
+    
+    <!-- 移动端导航栏 -->
+    <div class="navWrap clearfix">
+      <div class="padding2 clearfix">
+        <span class="searbtn fr">
+          <i class="searchBtn"></i><i class="searchclose"></i>
+        </span> 
+        <h1 class="logo fl">
+          <a href="index.html">
+            <img src="skin/images/logo.png" alt="土家族传统村落数字化展示与传播平台">
+          </a>
+        </h1>
+        <div class="nav fr">
+          <ul class="clearfix">
+            <li class="nLi fl on">
+              <h3><a href="index.html" target="_self">首页</a></h3>
+            </li>	
+            <li class="nLi fl">
+              <h3><a href="cunluo/2.html">案例库</a></h3>
+              <div class="navSub">
+                <ul>
+                  <li><a href="javascript:void(0);" onclick="navigate('/CultureLegacy')">文化遗产</a></li>
+                  <li><a href="shuangfengcun/8.html">非物质文化遗产</a></li>
+                  <li><a href="laochecun/9.html">儿童科普</a></li>
+                  <li><a href="ziqiuzhen/10.html">健康科普</a></li>
+                </ul>
+              </div> 
+            </li>
+            <li class="nLi fl">
+              <h3><a href="wenhua/3.html">关于我们</a></h3>       
+            </li>
+            <li class="nLi fl">
+              <h3><a href="vr/4.html">联系我们</a></h3>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </template>
+  

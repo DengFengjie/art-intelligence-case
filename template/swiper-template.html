@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>动态加载轮播图</title>
+    <style>
+        /* 轮播图容器样式 */
+        .carousel-container {
+            position: relative;
+            width: 80vw;
+            /* max-width: 800px; */
+            margin: 0 auto;
+            overflow: hidden;
+        }
+
+        .carousel-wrapper {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+        }
+
+        .carousel-item {
+            min-width: 100%;
+            box-sizing: border-box;
+        }
+
+        img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* 轮播控制按钮 */
+        .carousel-button {
+            
+            font-size: 60px;
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: rgba(85, 85, 85, 0);
+            color: #fff;
+            border: none;
+            padding: 10px;
+            cursor: pointer;
+            transition: transform 0.3s ease, background-color 0.3s ease;  /* 平滑过渡效果 */
+        }
+        /* 鼠标悬停时放大按钮 */
+        .carousel-button:hover {
+            transform: translateY(-50%) scale(1.2);  /* 放大1.2倍 */
+            background-color: rgba(0, 0, 0, 0);  /* 鼠标悬停时改变背景颜色 */
+        }
+        .carousel-button:active {
+            transform: translateY(-50%) scale(0.95);  /* 按下时缩小按钮 */
+            background-color: rgba(0, 0, 0, 0);  /* 改变按下时的背景颜色 */
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0);  /* 按下时添加阴影效果 */
+        }
+        .carousel-button-prev {
+            left: 10px;
+        }
+
+        .carousel-button-next {
+            right: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 轮播图容器 -->
+    <div class="carousel-container" id="carousel">
+        <div class="carousel-wrapper" id="carouselWrapper">
+            <!-- 图片项动态加载到这里 -->
+        </div>
+        <button class="carousel-button carousel-button-prev" id="prevBtn">‹</button>
+        <button class="carousel-button carousel-button-next" id="nextBtn">›</button>
+      </div>
+    </div>
+  
+    <script>
+      document.addEventListener("DOMContentLoaded", function() {
+        // 图片数据，可以从 API 或者 JSON 文件动态获取
+        const imageUrls = [
+          'https://via.placeholder.com/800x400?text=Image+1',
+          'https://via.placeholder.com/800x400?text=Image+2',
+          'https://via.placeholder.com/800x400?text=Image+3'
+        ];
+  
+        let currentIndex = 0;
+        let autoSwitchInterval;
+  
+        // 获取 DOM 元素
+        const carouselWrapper = document.getElementById('carouselWrapper');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+  
+        // 动态加载图片
+        function loadImages() {
+          // 清空现有内容
+          carouselWrapper.innerHTML = '';
+  
+          // 创建并添加每张图片
+          imageUrls.forEach(url => {
+            const item = document.createElement('div');
+            item.classList.add('carousel-item');
+            const img = document.createElement('img');
+            img.src = url;
+            item.appendChild(img);
+            carouselWrapper.appendChild(item);
+          });
+        }
+  
+        // 控制轮播图切换
+        function goToSlide(index) {
+          // 防止索引越界
+          if (index < 0) index = imageUrls.length - 1;
+          if (index >= imageUrls.length) index = 0;
+  
+          // 更新当前索引
+          currentIndex = index;
+  
+          // 更新轮播图展示的图片
+          carouselWrapper.style.transform = `translateX(-${currentIndex * 100}%)`;
+        }
+  
+        // 绑定按钮事件
+        prevBtn.addEventListener('click', () => {
+          goToSlide(currentIndex - 1);
+          resetAutoSwitch(); // 点击按钮后重置自动切换
+        });
+  
+        nextBtn.addEventListener('click', () => {
+          goToSlide(currentIndex + 1);
+          resetAutoSwitch(); // 点击按钮后重置自动切换
+        });
+  
+        // 自动切换功能
+        function startAutoSwitch() {
+          // 每隔3秒自动切换一次
+          autoSwitchInterval = setInterval(() => {
+            goToSlide(currentIndex + 1);
+          }, 3000);
+        }
+  
+        // 重置自动切换
+        function resetAutoSwitch() {
+          clearInterval(autoSwitchInterval); // 清除之前的定时器
+          startAutoSwitch(); // 重新启动定时器
+        }
+  
+        // 初始化
+        loadImages();
+        goToSlide(currentIndex);
+        startAutoSwitch(); // 开始自动切换
+      });
+    </script>
+  </body>
+  </html>

@@ -1,0 +1,77 @@
+<template id="featured-block">
+    <div class="container-fluid">
+    <div class="row mb-5" style="border-bottom: 1px solid #a8a8a8; padding-top: 50px; display: flex; justify-content: center;">
+        <div class="col-md-7">
+            <!-- 特色文章 -->
+            <div class="featured-article mb-4">
+                <a href ="{{linkUrl0}}" class="featured-link">
+                    <img src="{{imageUrl}}" class="img-fluid" alt="Featured Article" style="display: block; margin: auto; width: 80%; height: auto; border-radius: 8px; object-fit: cover;">
+                    <div class="text-content" style="width: 80%; margin: 0 auto; text-align: left;">
+                        <h2 class="mt-3">{{title}}</h2>
+                        <p>{{description}}</p>
+                    </div>
+                </a>
+            </div>
+            <!-- 文章列表 -->
+
+            <div class="row mb-1">
+                <div class="article-list col-md-6" data-article="2" >
+
+                    <h3>{{articleTitle3}}</h3>
+                    <p>{{articleDescription3}}</p>
+                </div>
+                
+
+            <div class="article-list col-md-6" >
+                <div class="article-item mb-4" data-article="0" style = " padding-bottom:15px ;">
+                    <h3>{{articleTitle1}}</h3>
+                    <p>{{articleDescription1}}</p>
+                </div>
+                <div class="article-item mb-4" data-article="1" style = " border-bottom: none;">
+                    <h3>{{articleTitle2}}</h3>
+                    <p>{{articleDescription2}}</p>
+                </div>
+                
+            </div>
+
+            </div>
+        </div>
+        <div class="col-md-1">
+
+        </div>
+         <!-- 右侧栏 -->
+         <aside class="col-md-4" style = "padding-bottom: 8px; ">
+            <!-- 推荐阅读部分 -->
+            <div class="recommended-section p-3 border rounded">
+                <h3 class="section-title">推荐阅读</h3>
+
+                <!-- 推荐内容块 -->
+                <div class="recommended-item mb-3">
+                    <span class="category">right-content1</span>
+                    <a href="{{recommendLink1}}" class="recommended-title">Swiss university set to restrict applications from Chinese students</a>
+                    <img src="{{recommendImage1}}" class="img-fluid mt-2 mb-2" alt="Recommended Article Image">
+                </div>
+
+                <div class="recommended-item mb-3">
+                    <span class="category">right-content2</span>
+                    <a href="{{recommendLink2}}" class="recommended-title">How Canada completely dropped the ball on the threat from India</a>
+                    <img src="{{recommendImage2}}" class="img-fluid mt-2 mb-2" alt="Recommended Article Image">
+                </div>
+
+                <div class="recommended-item mb-3">
+                    <span class="category">right-content3</span>
+                    <a href="{{recommendLink3}}" class="recommended-title">How Canada completely dropped the ball on the threat from India</a>
+                    <img src="{{recommendImage3}}" class="img-fluid mt-2 mb-2" alt="Recommended Article Image">
+                </div>
+
+                <div class="recommended-item mb-3">
+                    <span class="category">right-content4</span>
+                    <a href="{{recommendLink4}}" class="recommended-title">How Canada completely dropped the ball on the threat from India</a>
+                    <img src="{{recommendImage4}}" class="img-fluid mt-2 mb-2" alt="Recommended Article Image">
+                </div>
+
+            </div>
+        </aside>
+    </div>
+    </div>
+</template>

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="robots" content="All">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+  
+    <!-- 设置起始110%缩放 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.1, user-scalable=yes">
+
+  <title>空白模板</title>
+<link href="skin/css/bootstrap.min.css" rel="stylesheet"/>
+<link href="skin/css/slick.css" rel="stylesheet"/>
+<link href="skin/css/xyDemo2.css" rel="stylesheet">
+<link href="skin/css/common2.css" rel="stylesheet"/>
+<link href="skin/css/jquery.mmenu.all.css" rel="stylesheet"/>
+<link href="skin/css/swiper.3.1.7.min.css" rel="stylesheet">
+<style>
+
+
+  /* 图片容器 */
+  #imageContainer {
+      display: flex;
+      flex-direction: column;
+      align-items: center; /* 水平居中 */
+      justify-content: center; /* 垂直居中 */
+      margin: 20px 0;
+  }
+
+  /* 图片样式 */
+
+</style>
+
+<script src="skin/js/jquery-1.11.3.min.js"></script>
+<script src="skin/js/common.js"></script>
+<script src="skin/js/swiper-3.4.2.jquery.min.js"></script>
+<script src="skin/js/jquery.mmenu.min.all.js"></script>
+<script src="skin/js/wow.min.js"></script>
+<script src="skin/js/xyTool.js"></script>
+<script src="skin/js/bootstrap.min.js"></script>
+<script src="skin/js/jquery.cookie.js"></script>
+<script src="template/js/navbar.js" defer></script>  
+<!-- 引入自定义组件 navbar == header-component -->
+<script src="template/js/webcomponent.js"></script>
+</head>
+<br>
+    <header-component> </header-component>  
+    <br></br>
+    <b></b>
+    <div id="imageContainer"></div>
+
+    <script>
+        // 从 URL 获取 ID 参数
+        const urlParams = new URLSearchParams(window.location.search);
+        const id = urlParams.get('id'); // 获取 id 参数
+      
+        // 动态生成图片路径规则
+        function generateImagePaths(id) {
+            const basePath = "anliku/proceed/"; // 图片的基础路径
+            const extensions = [".png"]; // 支持的图片格式
+            const imagePaths = [];
+      
+            // 假设每个 ID 有 10 张图片
+            for (let i = 1; i <= 4; i++) {
+                extensions.forEach(ext => {
+                    let path = `${basePath}${id}_${i}${ext}`;
+                    imagePaths.push(path);
+                });
+            }
+      
+            return imagePaths;
+        }
+      
+        // 按顺序加载图片
+        async function displayImagesSequentially(id) {
+            const imgContainer = document.getElementById("imageContainer");
+            imgContainer.innerHTML = ''; // 清空当前的图片显示
+      
+            const imagePaths = generateImagePaths(id);
+      
+            for (const path of imagePaths) {
+                const img = document.createElement("img");
+                img.src = path;
+                img.alt = `图片加载失败: ${path}`;
+                img.style.width = "100vw"; // 设置图片宽度
+                img.style.height = "auto"; // 保持宽高比
+                img.style.display = "block"; // 居中显示
+                img.style.margin = "20px auto"; // 设置间距
+      
+                // 加载图片，使用 Promise 确保按顺序加载
+                await new Promise((resolve, reject) => {
+                    img.onload = () => {
+                        imgContainer.appendChild(img);
+                        resolve(); // 图片加载完成，继续下一张
+                    };
+                    img.onerror = () => {
+                        reject(`图片加载失败: ${path}`);
+                    };
+                }).catch(err => {
+                    console.warn(err); // 图片加载失败时显示警告
+                });
+            }
+      
+            // 如果所有图片都未加载成功，显示提示信息
+            if (imgContainer.children.length === 0) {
+                imgContainer.innerHTML = `<p>未找到该 ID (${id}) 的图片</p>`;
+            }
+        }
+      
+        // 如果存在 ID 参数，则显示图片
+        if (id) {
+            displayImagesSequentially(id);
+        } else {
+            document.getElementById("imageContainer").innerHTML = "<p>未传递有效的 ID 参数</p>";
+        }
+      </script>
+</body>
+</html>

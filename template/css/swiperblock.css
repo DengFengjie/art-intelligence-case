@@ -1,0 +1,66 @@
+        /* 轮播图容器样式 */
+        .carousel-container {
+            position: relative;
+            width: 80vw;
+            /* max-width: 800px; */
+            height: 40vw;
+            margin: 0 auto;
+            overflow: hidden;
+        }
+
+        .carousel-wrapper {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+        }
+
+        .carousel-item {
+            min-width: 100%; /* 每个图片项占满容器宽度 */
+            height: 100%; /* 高度填满容器 */
+            display: flex; /* 保证图片居中 */
+            justify-content: center; /* 水平居中 */
+            align-items: center; /* 垂直居中 */
+          }
+
+        /* 图片样式 */
+        img {
+            width: 100%; /* 宽度占满容器 */
+            height: 100%; /* 高度占满容器 */
+            object-fit: contain; /* 拉伸或压缩图片以填满容器 */
+            transition: transform 0.3s ease;  /* 平滑过渡效果 */
+            
+        }
+        .img:hover {
+            transform: scale(1.1);  /* 鼠标悬停时放大图片 */
+        }
+
+        /* 轮播控制按钮 */
+        .carousel-button {
+            
+            font-size: 75px;
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: rgba(85, 85, 85, 0);
+            color: #fff;
+            border: none;
+            padding: 10px;
+            cursor: pointer;
+            transition: transform 0.3s ease, background-color 0.3s ease;  /* 平滑过渡效果 */
+        }
+        /* 鼠标悬停时放大按钮 */
+        .carousel-button:hover {
+            transform: translateY(-50%) scale(1.2);  /* 放大1.2倍 */
+            background-color: rgba(0, 0, 0, 0);  /* 鼠标悬停时改变背景颜色 */
+        }
+        .carousel-button:active {
+            transform: translateY(-50%) scale(0.95);  /* 按下时缩小按钮 */
+            background-color: rgba(0, 0, 0, 0);  /* 改变按下时的背景颜色 */
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0);  /* 按下时添加阴影效果 */
+        }
+        .carousel-button-prev {
+            left: 10px;
+        }
+
+        .carousel-button-next {
+            right: 10px;
+        }

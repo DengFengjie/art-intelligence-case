@@ -1,0 +1,53 @@
+body {
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    margin: 0;
+    padding: 0;
+    color: #333;
+    background-color: #fff;
+  }
+
+  .content {
+    max-width: 800px;
+    margin: 20px auto;
+    padding: 20px;
+    text-align: center;
+  }
+
+  .header-image {
+    width: 100vw; /* 使用视口宽度 */
+    height: auto;
+    display: block; /* 将图像设为块级元素 */
+    margin: 0; /* 移除默认的 margin */
+    padding-top:50px;
+}
+
+  .article-title {
+    font-size: 2em;
+    font-weight: bold;
+    margin-top: 20px;
+    margin-bottom: 10px;
+  }
+
+  .article-meta {
+    font-size: 0.9em;
+    color: #888;
+  }
+
+  .article-content {
+    text-align: left;
+    margin-top: 20px;
+    font-size: 1.1em;
+    line-height: 1.8;
+  }
+
+  .content-image {
+    width: 100%;
+    margin: 20px 0;
+    text-align: center;
+  }
+
+  .content-image img {
+    width: 100%;
+    height: auto;
+  }

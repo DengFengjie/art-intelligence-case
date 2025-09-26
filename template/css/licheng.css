@@ -1,0 +1,335 @@
+
+/*     * {
+    padding: 0;
+    margin: 0;
+    } */
+    .context h1 {
+      text-align: center
+    }
+
+    .context h2 {
+      text-align: center;
+    }
+
+    .context p {
+      text-align: center;
+    }
+    
+    .shell {
+    width: 100%;
+    position: relative;
+    padding: 80px 0;
+    background-attachment: fixed;
+    background-size: cover;
+    }
+
+    .shell:before {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(99, 99, 99, 0.8);
+    content: "";
+    }
+
+    .header {
+    width: 100%;
+    text-align: center;
+    margin-bottom: 80px;
+    position: relative;
+    }
+
+    .title {
+    color: #ffffff;
+    font-size: 46px;
+    font-weight: normal;
+    margin: 0;
+    }
+    .header .title {
+    font-family: "华文仿宋"; /* 设置标题的字体 */
+    font-size: 50px; /* 设置标题的字体大小 */
+    font-weight: bold; /* 设置标题的字体粗细 */
+    }
+
+    .header .subtitle {
+    font-family: Arial, sans-serif; /* 设置副标题的字体 */
+    font-size: 18px; /* 设置副标题的字体大小 */
+    font-style: italic; /* 设置副标题的字体样式 */
+    }
+    
+    .intro {
+        background-image: url('../images/cover.jpg'); /* 设置背景图 */
+        background-size: cover; /* 背景图覆盖整个区域 */
+        background-position: center; /* 背景图居中显示 */
+        color: white; /* 文字颜色 */
+        text-align: center; /* 水平居中 */
+        display: flex; /* 使用flex布局 */
+        flex-direction: column; /* 垂直排列子元素 */
+        justify-content: center; /* 垂直居中 */
+        align-items: center; /* 水平居中 */
+        height: 300px; /* 可以根据需要调整高度 */
+        padding: 20px; /* 内边距 */
+        box-sizing: border-box; /* 包含padding在内的尺寸计算 */
+      }
+      
+      .intro h2 {
+        font-size: 28px; /* 标题字体大小 */
+        margin-bottom: 15px; /* 标题与正文之间的间距 */
+      }
+      
+      .intro p {
+        font-size: 16px; /* 正文字体大小 */
+        line-height: 1.6; /* 行高 */
+      }
+      
+      body {
+        font-family: Arial, sans-serif;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 100vh;
+        background-color: #f5f5f5;
+      }
+      
+      .content {
+        text-align: center;
+        max-width: 600px;
+        padding: 20px;
+      }
+      
+      .badge {
+        display: inline-block;
+        background-color: black;
+        color: white;
+        font-size: 12px;
+        padding: 5px 10px;
+        margin-bottom: 10px;
+        border-radius: 5px;
+      }
+      
+      h1 {
+        font-size: 2.5em;
+        font-weight: bold;
+        margin-bottom: 10px;
+      }
+      
+      h2 {
+        font-size: 2em;
+        font-weight: bold;
+        line-height: 1.2;
+      }
+      
+      .highlight-blue {
+        border-bottom: 3px solid #00aaff;
+        padding-bottom: 3px;
+      }
+      
+      .highlight-pink {
+        border-bottom: 3px solid #ff4081;
+        padding-bottom: 3px;
+      }
+      
+      .author, .date {
+        color: #555;
+        font-size: 0.9em;
+        margin: 5px 0;
+      }
+      
+      .text {
+        color: #333;
+        line-height: 1.6;
+        margin-top: 20px;
+        font-size: 1em;
+      }
+    .timeline {
+    display: flex;
+    margin: 0 auto;
+    flex-wrap: wrap;
+    flex-direction: column;
+    max-width: 700px;
+    position: relative;
+    }
+
+    .content-title {
+    font-weight: normal;
+    font-size: 66px;
+    margin: -10px 0 0 0;
+    transition: 0.4s;
+    padding: 0 10px;
+    box-sizing: border-box;
+    color: #fff;
+    }
+
+    .content-desc {
+    margin: 0;
+    font-size: 15px;
+    box-sizing: border-box;
+    color: rgba(255, 255, 255, 0.7);
+    line-height: 25px;
+    }
+
+    .timeline:before {
+    position: absolute;
+    left: 50%;
+    width: 2px;
+    height: 100%;
+    margin-left: -1px;
+    content: "";
+    background: rgba(255, 255, 255, 0.07);
+    }
+
+    .item {
+    padding: 40px 0;
+    opacity: 0.3;
+    filter: blur(2px);
+    transition: 0.5s;
+    box-sizing: border-box;
+    width: calc(50% - 40px);
+    display: flex;
+    position: relative;
+    transform: translateY(-80px);
+    }
+
+    .item:before {
+    /* 设置在伪元素before中的内容  */
+    content: attr(data-text);
+    letter-spacing: 3px;
+    width: 100%;
+    position: absolute;
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 13px;
+    border-left: 2px solid rgba(255, 255, 255, 0.5);
+    top: 70%;
+    margin-top: -5px;
+    padding-left: 15px;
+    opacity: 0;
+    right: calc(-100% - 56px);
+    font: 900 20px "";
+    letter-spacing: 5px;
+    }
+
+    .item:nth-child(even) {
+    align-self: flex-end;
+    }
+
+    .item:nth-child(even):before {
+    right: auto;
+    text-align: right;
+    left: calc(-100% - 56px);
+    padding-left: 0;
+    border-left: none;
+    border-right: 2px solid rgba(255, 255, 255, 0.5);
+    padding-right: 15px;
+    }
+
+    .item--active {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0px);
+    }
+
+    .item--active:before {
+    top: 50%;
+    transition: 0.3s all 0.2s;
+    opacity: 1;
+    }
+
+    .item--active .content-title {
+    margin: -50px 0 20px 0;
+    }
+
+    .img {
+    max-width: 100%;
+    box-shadow: 0 10px 15px rgba(0, 0, 0, 0.4);
+    }
+
+    .subtitle {
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 16px;
+    letter-spacing: 5px;
+    margin: 10px 0 0 0;
+    font-weight: normal;
+    }
+
+    .footer {
+    padding: 95px 0;
+    text-align: center;
+    }
+
+    .footer a {
+    color: #999;
+    display: inline-block;
+    }
+    .kepu {
+    display: flex;
+    justify-content: center;
+    /* 其他样式 */
+    }
+    .kepu a {
+    display: inline-block;
+    padding: 10px 20px;
+    font-size: 16px;
+    color: rgb(0, 0, 0);
+    background-color: #ffffff;
+    text-decoration: none;
+    border-radius: 5px;
+    }
+
+    .kepu a:hover {
+    color: rgb(0, 0, 0);
+    background-color: #ffffff;
+    }
+    .kepu a:active {
+    text-decoration: underline;
+    }
+
+    @media only screen and (max-width: 767px) {
+    .item {
+    align-self: baseline !important;
+    width: 100%;
+    padding: 0 30px 150px 80px;
+    }
+
+    .item:before {
+    left: 10px !important;
+    padding: 0 !important;
+    top: 50px;
+    text-align: center !important;
+    width: 60px;
+    border: none !important;
+    }
+
+    .item:last-child {
+    padding-bottom: 40px;
+    }
+    }
+
+    @media only screen and (max-width: 767px) {
+    .timeline:before {
+    left: 40px;
+    }
+    }
+    /* 样式化链接按钮 */
+    .box {
+    position: top;
+    }
+    .box .return {
+    position: fixed; /* 使返回键固定定位 */
+    z-index: 1;
+    top: 20px;
+    left: 2%;
+    }
+    .box .return h5 {
+    font-size: 0.2rem;
+    }
+    .box .return h5 a {
+    color: #fff;
+    text-decoration: none;
+    border-bottom: 2px solid transparent;
+    transition: border-color 0.3s ease;
+    }
+    .box .return h5:hover a {
+    border-color: #fff;
+    }
+

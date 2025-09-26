@@ -1,0 +1,13 @@
+/* 去掉超链接的默认样式 */
+a {
+    text-decoration: none;       /* 去掉下划线 */
+    color: inherit;              /* 继承父元素的字体颜色 */
+    transition: all 0.3s ease;   /* 添加过渡动画 */
+    display: inline-block;       /* 设置为 inline-block，使 transform 生效 */
+}
+
+/* 悬浮时的样式 */
+a:hover {
+    color: #ff6347;              /* 改变字体颜色 */
+    transform: scale(1.05);       /* 放大效果 */
+}

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>传递ID示例</title>
+</head>
+<body>
+    <h1>点击按钮查看图片</h1>
+    <div id="buttonContainer"></div> <!-- 动态生成按钮的容器 -->
+
+    <script>
+        // 数据：仅包含 ID 和描述
+        const imagesData = {'19': {'description': '海娅楠', 'title': '莫高窟 328窟'}, '22': {'description': '王棵', 'title': '敦煌飞天'}, '33': {'description': '陈信鑫', 'title': '敦煌428窟'}, '37': {'description': '李佳琳', 'title': '敦煌石窟彩塑艺术'}, '55': {'description': '李宇航', 'title': '莫高窟45窟'}, '8': {'description': '刘哲轩', 'title': '布达拉宫'}, '4': {'description': '杨睿杰', 'title': '道真仡佬族傩戏'}, '6': {'description': '朱伊凡', 'title': '泉州悬丝木偶戏'}, '14': {'description': '张雅璇', 'title': '福建提线木偶'}, '43': {'description': '黄婧', 'title': '佛山狮头'}, '7': {'description': '刘晓彤', 'title': '醒狮舞'}, '31': {'description': '田菲红', 'title': '贵州六盘水小花苗芦笙舞'}, '40': {'description': '李雨树', 'title': '京剧'}, '64': {'description': '龙霞飞', 'title': '天津泥人张彩塑'}, '25': {'description': '黄蕾', 'title': '古字画装裱修复技艺'}, '29': {'description': '曾晓艳', 'title': '水族马尾绣'}, '52': {'description': '蒋依玲', 'title': '蒙古族刺绣'}, '36': {'description': '夏源', 'title': '南京云锦木机妆花手工织造技艺'}, '42': {'description': '黄芷欣', 'title': '漆器髹饰技艺'}, '44': {'description': '张语泽，陶旭', 'title': '哈萨克族服饰'}, '47': {'description': '刘星语', 'title': '黄梅挑花'}, '9': {'description': '田可颖', 'title': '点翠'}, '20': {'description': '张妮娅', 'title': '福建土楼'}, '46': {'description': '刘峻宏', 'title': '琉璃烧制技艺（山西）'}, '3': {'description': '张亚佳', 'title': '绍兴黄酒'}, '39': {'description': '吴梦霞', 'title': '镇墓兽'}, '49': {'description': '张紫蕊', 'title': '查干淖尔冬捕习俗'}, '1': {'description': '蔡鲜鲜', 'title': '宁海十里红妆婚俗'}};
+
+        // 动态生成按钮的函数
+        function generateButtons() {
+            let buttonContainer = document.getElementById("buttonContainer");
+
+            // 遍历 imagesData 数据，生成按钮
+            for (let id in imagesData) {
+                let button = document.createElement("button");
+                button.textContent = `查看 ${imagesData[id].description} 的图片`;
+                button.onclick = function () {
+                    sendID(id); // 按下按钮时传递对应的 ID
+                };
+                button.style.margin = "10px"; // 为按钮添加间距样式
+                buttonContainer.appendChild(button);
+            }
+        }
+
+        // 跳转到目标页面并传递 ID 参数
+        function sendID(id) {
+            window.location.href = `load.html?id=${id}`;
+        }
+
+        // 调用函数生成按钮
+        generateButtons();
+    </script>
+</body>
+</html>
